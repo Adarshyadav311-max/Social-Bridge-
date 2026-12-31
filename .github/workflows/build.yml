@@ -16,7 +16,7 @@ jobs:
           java-version: '17'
       - name: Setup Gradle CLI & generate wrapper
         uses: gradle/actions/setup-gradle@v4
-      - run: gradle wrapper --gradle-version 8.9 --distribution-type bin
+      - run: gradle wrapper --gradle-version 9.5.0 --distribution-type bin
       - name: Build Debug APK
         run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
