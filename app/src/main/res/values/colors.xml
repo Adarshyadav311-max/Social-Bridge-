@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sb_bg">#090F20</color>
+    <color name="sb_card">#141D35</color>
+    <color name="sb_elevated">#1C2848</color>
+    <color name="sb_blue">#3F8CFF</color>
+    <color name="sb_cyan">#2DD4BF</color>
+    <color name="sb_purple">#A855F7</color>
+    <color name="sb_emerald">#10B981</color>
+    <color name="sb_gold">#FACC15</color>
+    <color name="sb_rose">#F43F5E</color>
+    <color name="sb_muted">#A0AEC8</color>
+</resources>
