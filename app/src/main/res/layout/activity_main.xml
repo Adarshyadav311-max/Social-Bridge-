@@ -23,7 +23,7 @@
                 android:layout_width="96dp"
                 android:layout_height="96dp"
                 android:contentDescription="NEXUS Logo"
-                android:src="@drawable/app_icon" />
+                android:src="@android:drawable/ic_dialog_info" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -41,7 +41,7 @@
                 android:layout_marginTop="20dp"
                 android:contentDescription="Social Bridge Banner"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ui_banner" />
+                android:src="@android:drawable/ic_menu_gallery" />
 
             <Button
                 android:id="@+id/btnWatchAd"
