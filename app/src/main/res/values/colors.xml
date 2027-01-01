@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="sb_bg">#090F20</color>
-    <color name="sb_card">#141D35</color>
-    <color name="sb_elevated">#1C2848</color>
-    <color name="sb_blue">#3F8CFF</color>
-    <color name="sb_cyan">#2DD4BF</color>
-    <color name="sb_purple">#A855F7</color>
-    <color name="sb_emerald">#10B981</color>
-    <color name="sb_gold">#FACC15</color>
-    <color name="sb_rose">#F43F5E</color>
-    <color name="sb_muted">#A0AEC8</color>
+    <color name="brand_header">#090D18</color>
+    <color name="brand_primary">#2080FF</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#14284B</color>
+    <color name="brand_on_primary_container">#D6E6FF</color>
+    <color name="brand_accent">#00D4FF</color>
+    <color name="brand_on_accent">#06131F</color>
+    <color name="brand_secondary_container">#1B2436</color>
+    <color name="brand_on_secondary_container">#E2E8F0</color>
+    <color name="brand_tertiary">#A855F7</color>
+    <color name="brand_outline">#334155</color>
+    <color name="surface_background">#090D18</color>
+    <color name="on_surface">#F8FAFC</color>
 </resources>
