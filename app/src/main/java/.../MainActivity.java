@@ -262,7 +262,7 @@ public class MainActivity extends Activity {
                     Notification.Builder nb = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                             ? new Notification.Builder(this, UPDATE_CHANNEL_ID)
                             : new Notification.Builder(this);
-                    nb.setSmallIcon(R.drawable.ic_launcher_sb)
+                    nb.setSmallIcon(R.drawable.app_icon);
                             .setContentTitle("SOCIAL BRIDGE Update")
                             .setContentText("Naya version available hai. Update karein.")
                             .setAutoCancel(true);
