@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     private static final String ACTIVE_REWARDED_AD_UNIT_ID = TEST_REWARDED_AD_UNIT_ID;
 
     private FrameLayout contentFrame;
-    private LinearLayout bottomNavigation;
+    private BottomNavigationView bottomNavigation;
     private String currentTab = "Home";
 
     private FirebaseAuth auth;
