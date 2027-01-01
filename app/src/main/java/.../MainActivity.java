@@ -10,7 +10,7 @@ import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
 import android.view.*;
 import android.widget.*;
-
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.ads.AdError;
@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
         Notification.Builder nb = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                 ? new Notification.Builder(this, MSG_CHANNEL_ID)
                 : new Notification.Builder(this);
-        nb.setSmallIcon(R.drawable.ic_launcher_sb)
+        nb.setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle(senderName == null || senderName.isEmpty() ? "New Message" : senderName)
                 .setContentText(msgText == null ? "" : msgText)
                 .setAutoCancel(true);
