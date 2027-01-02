@@ -126,11 +126,7 @@ public class MainActivity extends Activity {
             toast("Startup error: " + t.getMessage());
         }
 
-        if (auth == null || auth.getCurrentUser() == null) {
-            showLogin();
-        } else {
-            loadMyProfile();
-        }
+        try { if (auth == null || auth.getCurrentUser() == null) showLogin(); else loadMyProfile(); } catch (Throwable t) { toast("Start err: " + t.getMessage()); showLogin(); }
     }
 
     @Override
