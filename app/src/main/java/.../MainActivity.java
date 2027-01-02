@@ -96,7 +96,7 @@ public class MainActivity extends Activity {
         }
     };
 
-        @Override
+            @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
@@ -131,6 +131,37 @@ public class MainActivity extends Activity {
         } else {
             loadMyProfile();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        rewardedAd = null;
+        clearListeners();
+        handler.removeCallbacks(speedRunnable);
+        super.onDestroy();
+    }
+
+    private void loadRewardedAd() {
+        if (isLoadingRewardedAd || rewardedAd != null) return;
+        isLoadingRewardedAd = true;
+
+        AdRequest adRequest = new AdRequest.Builder().build();
+        RewardedAd.load(this, ACTIVE_REWARDED_AD_UNIT_ID, adRequest, new RewardedAdLoadCallback() {
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError adError) {
+                isLoadingRewardedAd = false;
+                rewardedAd = null;
+            }
+
+            @Override
+            public void onAdLoaded(@NonNull RewardedAd ad) {
+                isLoadingRewardedAd = false;
+                rewardedAd = ad;
+                attachRewardedAdCallbacks(ad);
+            }
+        });
+    }
+    
 
     @Override
     protected void onDestroy() {
