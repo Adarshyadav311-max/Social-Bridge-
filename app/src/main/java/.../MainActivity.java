@@ -10,7 +10,7 @@ import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
 import android.view.*;
 import android.widget.*;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 import androidx.annotation.NonNull;
 
 import com.google.android.gms.ads.AdError;
@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     private static final String ACTIVE_REWARDED_AD_UNIT_ID = TEST_REWARDED_AD_UNIT_ID;
 
     private FrameLayout contentFrame;
-    private BottomNavigationView bottomNavigation;
+    private LinearLayout bottomNavigation;
     private String currentTab = "Home";
 
     private FirebaseAuth auth;
@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
         Notification.Builder nb = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                 ? new Notification.Builder(this, MSG_CHANNEL_ID)
                 : new Notification.Builder(this);
-        nb.setSmallIcon(android.R.drawable.ic_dialog_info)
+        nb.setSmallIcon(android.R.drawable.sym_def_app_icon)
                 .setContentTitle(senderName == null || senderName.isEmpty() ? "New Message" : senderName)
                 .setContentText(msgText == null ? "" : msgText)
                 .setAutoCancel(true);
@@ -262,10 +262,10 @@ public class MainActivity extends Activity {
                     Notification.Builder nb = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                             ? new Notification.Builder(this, UPDATE_CHANNEL_ID)
                             : new Notification.Builder(this);
-                    nb.setSmallIcon(android.R.drawable.ic_dialog_info)
-                 .setContentTitle("SOCIAL BRIDGE Update")
-                 .setContentText("New update available")
-                 .setAutoCancel(true);
+                    nb.setSmallIcon(android.R.drawable.sym_def_app_icon)
+                            .setContentTitle("SOCIAL BRIDGE Update")
+                            .setContentText("Naya version available hai. Update karein.")
+                            .setAutoCancel(true);
                     nm.notify(9901, nb.build());
                 }
             }
@@ -322,6 +322,7 @@ public class MainActivity extends Activity {
         e.setHintTextColor(MUTED); e.setHint(hint); e.setPadding(16, 12, 16, 12); e.setBackground(rounded(CARD));
         return e;
     }
+
     private LinearLayout passwordBox(EditText password) {
         LinearLayout box = new LinearLayout(this); box.setGravity(Gravity.CENTER_VERTICAL); box.setBackground(rounded(CARD));
         password.setBackgroundColor(Color.TRANSPARENT); box.addView(password, new LinearLayout.LayoutParams(0, -2, 1));
@@ -408,7 +409,7 @@ public class MainActivity extends Activity {
             showHome();
         }).addOnFailureListener(e -> toast("Profile failed: " + e.getMessage()));
     }
-    private ImageView makeAvatar(String b64, int size) {
+        private ImageView makeAvatar(String b64, int size) {
         ImageView img = new ImageView(this);
         img.setLayoutParams(new LinearLayout.LayoutParams(size, size));
         img.setScaleType(ImageView.ScaleType.CENTER_CROP); img.setBackground(rounded(CARD)); img.setClipToOutline(true);
@@ -536,6 +537,7 @@ public class MainActivity extends Activity {
         Button back = buttonColored("BACK HOME", BLUE); back.setOnClickListener(v -> showHome()); page.addView(back);
         openPage(scrollPage(page));
     }
+
     private void openChatWith(String friendUid, String friendName) {
         FirebaseUser me = auth.getCurrentUser(); if (me == null) return;
         ArrayList<String> ids = new ArrayList<>(); ids.add(me.getUid()); ids.add(friendUid); Collections.sort(ids);
@@ -643,6 +645,7 @@ public class MainActivity extends Activity {
         });
         openPage(scrollPage(page));
     }
+
     private void openChat(String chatId, String friendUid, String friendName) {
         clearListeners(); bottomNavigation.setVisibility(View.VISIBLE); setupNavigation();
         ensureChatNotificationPermission();
@@ -719,6 +722,7 @@ public class MainActivity extends Activity {
                 db.collection("chats").document(chatId).set(Collections.singletonMap("updatedAt", FieldValue.serverTimestamp()), SetOptions.merge());
             }).addOnFailureListener(e -> { send.setEnabled(true); toast("Send failed: " + e.getMessage()); });
         });
+
         SimpleDateFormat dayFmt = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
         SimpleDateFormat timeFmt = new SimpleDateFormat("hh:mm a", Locale.getDefault());
         messageListener = db.collection("chats").document(chatId).collection("messages")
@@ -772,6 +776,7 @@ public class MainActivity extends Activity {
                 });
         openPage(scrollPage(page));
     }
+
     private void showData() {
         currentTab = "Data"; clearListeners(); bottomNavigation.setVisibility(View.VISIBLE); setupNavigation();
         LinearLayout page = column(); page.addView(heading("NETWORK SPEED"));
@@ -836,8 +841,7 @@ public class MainActivity extends Activity {
                             .addOnFailureListener(e -> toast("Update failed: " + e.getMessage()));
                 }).setNegativeButton("CANCEL", null).show();
     }
-
-    private class SpeedMeterView extends View {
+        private class SpeedMeterView extends View {
         private final Paint arc = new Paint(Paint.ANTI_ALIAS_FLAG), needle = new Paint(Paint.ANTI_ALIAS_FLAG), tp = new Paint(Paint.ANTI_ALIAS_FLAG);
         private double speedKBps = 0, meterGoalKBps = 1024.0;
         public SpeedMeterView(Context c) { super(c); arc.setStyle(Paint.Style.STROKE); arc.setStrokeCap(Paint.Cap.ROUND); needle.setStrokeCap(Paint.Cap.ROUND); tp.setTextAlign(Paint.Align.CENTER); }
@@ -892,6 +896,7 @@ public class MainActivity extends Activity {
         String name = game == 2 ? "Target Game" : game == 3 ? "Brick Breaker" : game == 4 ? "Endless Runner" : "Car Racing";
         contentFrame.addView(new MiniGameView(this, name), new FrameLayout.LayoutParams(-1, -1));
     }
+
     private void openTicTacToe() {
         LinearLayout page = column(), hdr = new LinearLayout(this); hdr.setGravity(Gravity.CENTER_VERTICAL);
         Button back = buttonColored("←", PURPLE); back.setOnClickListener(v -> showGames()); hdr.addView(back); hdr.addView(heading("  TIC TAC TOE")); page.addView(hdr);
@@ -996,6 +1001,7 @@ public class MainActivity extends Activity {
             else if ("Brick Breaker".equals(game)) drawBricks(canvas); else if ("Endless Runner".equals(game)) drawRunner(canvas);
             for (Spark s : sparks) { paint.setColor(Color.argb((int) (s.life * 255), Color.red(s.color), Color.green(s.color), Color.blue(s.color))); canvas.drawCircle(s.x, s.y, 5f * s.life + 1.5f, paint); }
         }
+
         private void drawCar(Canvas canvas) {
             float w = getWidth(), h = getHeight(), rl = w * 0.14f, rr = w * 0.86f;
             paint.setColor(Color.rgb(22, 28, 42)); canvas.drawRoundRect(rl, 116, rr, h - 20, 26, 26, paint);
