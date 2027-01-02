@@ -96,24 +96,41 @@ public class MainActivity extends Activity {
         }
     };
 
-    @Override
+        @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         contentFrame = findViewById(R.id.contentFrame);
         bottomNavigation = findViewById(R.id.bottomNavigation);
-        auth = FirebaseAuth.getInstance();
-        db = FirebaseFirestore.getInstance();
 
-        MobileAds.initialize(this, initializationStatus -> {});
-        loadRewardedAd();
+        try {
+            auth = FirebaseAuth.getInstance();
+            db = FirebaseFirestore.getInstance();
+        } catch (Throwable t) {
+            toast("Firebase init error: " + t.getMessage());
+        }
 
-        ensureNotificationChannels();
-        lastRx = Math.max(0, TrafficStats.getTotalRxBytes());
-        lastTx = Math.max(0, TrafficStats.getTotalTxBytes());
-        handler.post(speedRunnable);
-        if (auth.getCurrentUser() == null) showLogin(); else loadMyProfile();
-    }
+        try {
+            MobileAds.initialize(this, initializationStatus -> {});
+            loadRewardedAd();
+        } catch (Throwable t) {
+            toast("AdMob init error: " + t.getMessage());
+        }
+
+        try {
+            ensureNotificationChannels();
+            lastRx = Math.max(0, TrafficStats.getTotalRxBytes());
+            lastTx = Math.max(0, TrafficStats.getTotalTxBytes());
+            handler.post(speedRunnable);
+        } catch (Throwable t) {
+            toast("Startup error: " + t.getMessage());
+        }
+
+        if (auth == null || auth.getCurrentUser() == null) {
+            showLogin();
+        } else {
+            loadMyProfile();
+        }
 
     @Override
     protected void onDestroy() {
